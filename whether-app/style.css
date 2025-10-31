@@ -1,0 +1,329 @@
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: sans-serif;
+        background-image: url("https://www.pixelstalk.net/wp-content/uploads/2016/07/HD-Weather-Image.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        position: relative;
+
+        overflow: hidden;
+    }
+
+
+
+    #bgVideo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        min-width: 100vw;
+        min-height: 100vh;
+        z-index: -1;
+        object-fit:cover;
+
+    }
+
+
+    h1 {
+        padding: 10px;
+        color: hsl(59, 96%, 48%);
+    }
+
+    .content {
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .content input {
+        padding: 10px;
+        padding-left: 20px;
+        margin: 50px;
+        border-radius: 40px;
+        border: 1px solid rgb(17, 13, 13);
+        font-size: large;
+        background-color: black;
+        color: wheat;
+        width: 300px;
+        height: 30px;
+        border: 1px solid wheat;
+        font-family: cursive;
+
+    }
+
+    .content input:hover {
+        box-shadow: 0px 1px 70px 1px;
+        cursor: pointer;
+
+    }
+
+    .content button {
+        border-radius: 9px;
+        width: 160px;
+        height: 35px;
+        background-color: #9543f2;
+        ;
+        font-size: 15px;
+        border: 1px solid wheat;
+        font-family: cursive;
+    }
+
+    .content button:hover {
+        cursor: pointer;
+        transform: scale(1.1);
+        border-radius: 40px;
+    }
+
+    .cover{
+        width: 100vw;
+        position: absolute;
+        display: flex;
+        justify-content: center;
+    }
+    #errorBox {
+        background-color: rgba(255, 0, 0, 0.7);
+        color: white;
+        font-family: sans-serif;
+        font-size: 16px;
+        padding: 12px 20px;
+        margin: 20px auto;
+        position: absolute;
+        width: fit-content;
+        border-radius: 10px;
+        text-align: center;
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+
+
+
+    .spinner {
+        border: 6px solid #060606;
+        border-top: 6px solid #fafbfa;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        position: absolute;
+
+        top: 50%;
+        right: 50%;
+        z-index: 1000;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    #weatherResult {
+        background-color: black;
+        color: white;
+        height: 400px;
+        width: 400px;
+        position: absolute;
+        bottom: 250px;
+        left: 100px;
+        opacity: 0.7;
+        display: none;
+        border-radius: 30px;
+        /* display: flex; */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+        gap: 20px;
+        transition: all 1s;
+    }
+
+    #weatherResult:hover {
+        cursor: pointer;
+        transform: scale(1.03);
+    }
+
+
+    #forecastResult {
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        height: 180px;
+        width: 1300px;
+        gap: 70px;
+        position: absolute;
+        bottom: 10px;
+        left: 100px;
+        border-radius: 30px;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding-left: 30px;
+        transition: all 1s;
+    }
+
+    #forecastResult:hover {
+        cursor: pointer;
+        transform: scale(1.03);
+    }
+
+
+    #fivedaysforecastResult {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        height: 350px;
+        width: 460px;
+        position: absolute;
+        bottom: 250px;
+        right: 50px;
+        display: none;
+        border-radius: 10px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 18px;
+        gap: 120px;
+        padding: 20px;
+        overflow-y: auto;
+        transition: all 1s;
+    }
+
+    #fivedaysforecastResult:hover {
+        cursor: pointer;
+        transform: scale(1.03);
+    }
+
+    #fivedaysforecastResult::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #fivedaysforecastResult::-webkit-scrollbar-track {
+        background: rgb(16, 14, 14);
+        /* scroll track background */
+        border-radius: 10px;
+    }
+
+    #fivedaysforecastResult::-webkit-scrollbar-thumb {
+        background-color: rgb(252, 250, 250);
+        /* scroll thumb */
+        border-radius: 10px;
+    }
+
+    /* Small devices (phones, less than 600px) */
+@media (max-width: 600px) {
+    body {
+        background-position: center;
+    }
+
+    #bgVideo {
+        object-fit: cover;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .content input {
+        width: 90%;
+        font-size: 16px;
+        margin: 20px;
+    }
+
+    .content button {
+        width: 60%;
+        font-size: 14px;
+    }
+
+    #weatherResult {
+        width: 90%;
+        height: auto;
+        left: 5%;
+        bottom: 20px;
+        font-size: 14px;
+    }
+
+    #forecastResult {
+        flex-direction: column;
+        width: 90%;
+        left: 5%;
+        bottom: 10px;
+        gap: 10px;
+        height: auto;
+        overflow-x: auto;
+        padding: 20px;
+    }
+
+    #fivedaysforecastResult {
+        width: 90%;
+        right: 5%;
+        bottom: 10px;
+        height: auto;
+        padding: 10px;
+        font-size: 14px;
+        flex-direction: column;
+    }
+
+    #errorBox {
+        font-size: 14px;
+        width: 80%;
+    }
+
+    .spinner {
+        top: 40%;
+        right: 40%;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Medium devices (tablets, less than 900px) */
+@media (max-width: 900px) {
+    #forecastResult {
+        flex-wrap: wrap;
+        width: 90%;
+        left: 5%;
+        padding: 20px;
+    }
+
+    #fivedaysforecastResult {
+        width: 90%;
+        right: 5%;
+        font-size: 16px;
+        flex-wrap: wrap;
+    }
+
+    .content input {
+        width: 80%;
+    }
+
+    .content button {
+        width: 50%;
+    }
+}

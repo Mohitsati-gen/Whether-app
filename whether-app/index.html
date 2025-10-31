@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TrackTapman</title>
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body>
+   
+<div class="cover">
+
+    <div id="errorBox" style="display: none;"></div>
+</div>
+    
+
+    <video autoplay muted loop id="bgVideo">
+  <source src="https://cdn.coverr.co/videos/coverr-rainy-day-2781/1080p.mp4" type="video/mp4">
+</video>
+<div id="spinner" class="spinner hidden"></div>
+
+    <div class="container">
+        <h1>TrackTapman</h1>
+        <div class="content">
+            <input type="text" id="cityInput" placeholder="Enter city name" />
+            <button id="searchBtn">Search</button>
+        </div>
+
+
+        <div id="weatherResult">
+            <h3 style="color: yellow;position: absolute; left: 50%; right: 50%;">5-Day Forecast</h3><br></br>
+            <!-- Weather info will be displayed here -->
+        </div>
+        <div id="forecastResult"></div>
+
+    </div>
+    <div id="fivedaysforecastResult"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
